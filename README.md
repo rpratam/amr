@@ -101,7 +101,7 @@ Panduan ini dirancang dengan pendekatan learning pathway yang sistematis:
 - **Illumina Workflow**: Fastp → Spades/Shovill
 - **ONT Workflow**: NanoPlot → Flye
 - **Assembly Evaluation**: QUAST, BUSCO, CheckM
-- **Functional Analysis**: Prokka untuk anotasi gen
+- **Functional Analysis**: Bakta untuk anotasi gen
 - **AMR Detection**: Abricate untuk identifikasi gen resistensi
 
 
@@ -123,7 +123,7 @@ Mempelajari analisis genom untuk deteksi AMR dimulai dengan pemahaman teknologi 
 **Genome Assembly:** Spades, Shovill, Flye  
 **Assembly Evaluation:** QUAST, BUSCO, CheckM  
 **Visualization:** Bandage untuk assembly graphs  
-**Annotation:** Prokka untuk functional genes  
+**Annotation:** Bakta untuk functional genes  
 **AMR Detection:** Abricate dengan multiple databases  
 **Environment:** Conda untuk package management
 

@@ -92,7 +92,7 @@ Implementasi praktis analisis AMR
   * Optimasi parameter berdasarkan coverage
   * Handling data paired-end vs single-end
 
-* [Evaluasi kualitas assembly menggunakan QUAST](./3_Bioinformatics_Pipeline/3.1.4_assembly_quality_check_with_quast.md)
+* [Evaluasi kualitas assembly menggunakan QUAST](./3_Bioinformatics_Pipeline/3.4_assembly_quality_check_using_quast.md)
   * Interpretasi metrik kualitas (N50, L50, coverage)
   * Kriteria assembly yang baik
   * Identifikasi masalah assembly
@@ -103,7 +103,12 @@ Implementasi praktis analisis AMR
   * Evaluasi kualitas basecalling
   * Filtering reads berkualitas rendah
 
-* [Visualisasi assembly dengan Bandage](./3_Bioinformatics_Pipeline/3.2.2_assembly_visualization_bandage.md)
+* [Assembly genom menggunakan Flye dan polishing dengan Medaka](./3_Bioinformatics_Pipeline/3.2.2_assembly_using_flye.md)
+  * Pemilihan mode input sesuai kimia dan basecaller Nanopore
+  * Identifikasi kromosom dan plasmid sirkular
+  * Polishing assembly dengan model bakteri Medaka
+
+* [Visualisasi assembly dengan Bandage](./3_Bioinformatics_Pipeline/3.5_visualize_your_assembly.md)
   * Interpretasi assembly graph
   * Identifikasi repeat regions dan plasmid
   * Troubleshooting assembly yang kompleks
@@ -119,8 +124,8 @@ Implementasi praktis analisis AMR
   * Strategi cleaning data terkontaminasi
 
 ### **Anotasi dan Analisis Fungsional**
-* [Anotasi genom untuk gen fungsional dengan Prokka](./3_Bioinformatics_Pipeline/3.3.1_genome_annotation_prokka.md)
-  * Customisasi database anotasi
+* [Anotasi genom untuk gen fungsional dengan Bakta](./3_Bioinformatics_Pipeline/3.3.1_genome_annotation_bakta.md)
+  * Pemilihan database Bakta (light atau full)
   * Optimasi parameter untuk berbagai organisme
   * Interpretasi hasil anotasi
 
