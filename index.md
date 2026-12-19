@@ -6,7 +6,11 @@
 
 Resistensi Antimikroba (AMR) telah menjadi salah satu ancaman kesehatan global yang paling mendesak di abad ke-21. Fenomena ini terjadi ketika bakteri, virus, jamur, dan parasit mengembangkan kemampuan untuk melawan obat-obatan yang sebelumnya efektif dalam mengobati infeksi yang mereka sebabkan. Akibatnya, pengobatan standar menjadi tidak efektif, infeksi menjadi lebih sulit disembuhkan, dan risiko penyebaran penyakit, komplikasi serius, bahkan kematian meningkat drastis.
 
-Di Indonesia, masalah AMR semakin mengkhawatirkan dengan meningkatnya kasus infeksi yang resisten terhadap antibiotik. Menurut data WHO, AMR dapat menyebabkan 10 juta kematian per tahun pada 2050 jika tidak ditangani dengan serius. Oleh karena itu, kemampuan untuk mengidentifikasi dan menganalisis mekanisme resistensi melalui teknologi sekuensing DNA menjadi kunci utama dalam memerangi masalah ini.
+Seberapa besar bebannya? Analisis *Global Burden of Disease* yang mencakup 204 negara memperkirakan, pada 2021, 4,71 juta kematian berkaitan dengan resistensi bakteri dan 1,14 juta kematian disebabkan langsung olehnya. Untuk 2050, perkiraannya naik menjadi 8,22 juta kematian yang berkaitan dan 1,91 juta yang disebabkan langsung (GBD 2021 Antimicrobial Resistance Collaborators, 2024).
+
+Dua angka itu menjawab dua pertanyaan yang berbeda, dan perbedaannya penting saat Anda membaca laporan AMR mana pun. Angka *attributable* memperkirakan kematian yang tidak akan terjadi seandainya setiap infeksi resisten digantikan infeksi yang masih peka obat. Angka *associated* memperkirakan kematian pada orang yang mengalami infeksi resisten, apa pun penyebab akhir kematiannya. Angka "10 juta kematian per tahun pada 2050" yang banyak beredar bukan berasal dari WHO, melainkan dari proyeksi *Review on Antimicrobial Resistance* pimpinan Jim O'Neill (2016) yang memakai metode berbeda.
+
+Di sinilah sekuensing DNA masuk. Dari genom satu isolat, kita dapat mengetahui gen resistensi apa yang dibawanya, apakah gen itu duduk di kromosom atau di plasmid, dan karena itu seberapa besar kemungkinannya berpindah ke bakteri lain. Panduan ini mengajarkan cara membaca informasi tersebut dari data mentah sampai daftar gen yang dapat dipertanggungjawabkan.
 
 ## Untuk siapa panduan ini?
 
@@ -26,7 +30,7 @@ Panduan komprehensif ini dirancang khusus untuk:
 - Profesional IT yang tertarik beralih ke bioinformatika
 - Lulusan komputer atau statistika yang ingin menerapkan keahliannya di bidang kesehatan
 
-## Apa yang akan anda pelajari?
+## Apa yang akan Anda pelajari?
 ### Teknologi sekuensing DNA
 - **Platform Illumina vs Oxford Nanopore Technologies**: Perbandingan komprehensif kedua teknologi utama
 - **Short-reads technology (NGS)**:
@@ -34,7 +38,7 @@ Panduan komprehensif ini dirancang khusus untuk:
   - Platform MGI sebagai alternatif cost-effective
 - **Long-reads technology (TGS)**:
   - Oxford Nanopore Technology (ONT) untuk real-time sequencing
-  - Pacific Bioscience untuk akurasi tinggi long-reads
+  - Pacific Biosciences (PacBio) untuk akurasi tinggi long-reads
 - **Pemilihan strategi**: Kapan menggunakan teknologi tertentu untuk analisis AMR
 
 ### Pentingnya linux dalam bioinformatika  
@@ -50,14 +54,16 @@ Panduan komprehensif ini dirancang khusus untuk:
 - Characteristics data Illumina vs ONT
 
 #### Alur kerja pipeline ini
-- _Quality control_ dan _filtering data_
-- Perakitan genom
+- _Quality control_ dan _filtering_ data mentah
+- Perakitan genom (_assembly_)
 - Evaluasi kualitas hasil _assembly_
-- Visualisasi struktur _genome assembly graph_
-- Evaluasi kelengkapan _genome assembly_
-- Deteksi kontaminasi dalam assembly
+- Visualisasi struktur _assembly graph_
+- Evaluasi kelengkapan genom dan deteksi kontaminasi
+- Konfirmasi identitas spesies isolat
 - Anotasi fungsional gen dalam genom
 - Identifikasi gen resistensi antimikroba
+
+Dua langkah di tengah — kelengkapan/kontaminasi dan konfirmasi spesies — mudah dilewati, padahal keduanya menentukan apakah daftar gen resistensi di akhir dapat dipercaya. Gen yang "ditemukan" pada kultur campuran bisa jadi milik kontaminan, dan opsi `--organism` pada AMRFinderPlus hanya sah bila spesiesnya memang sudah dipastikan.
 
 
 ## Mengapa AMR menjadi fokus utama?
@@ -68,12 +74,13 @@ Resistensi antimikroba bukan hanya masalah medis, tetapi juga:
 - **Ketahanan Pangan**: Resistensi pada patogen tanaman dan hewan
 - **Keamanan Nasional**: Potensi bioterrorisme menggunakan patogen resisten
 
-### Kondisi di indonesia
-Indonesia menghadapi tantangan unik dalam penanganan AMR:
-- Tingginya penggunaan antibiotik tanpa resep
-- Keterbatasan fasilitas diagnostik molekuler
-- Keragaman genetik bakteri endemik yang belum terpetakan
-- Kebutuhan pengembangan kapasitas SDM di bidang genomik
+### Kondisi di Indonesia
+Data nasional yang menyeluruh tentang AMR di Indonesia masih sedikit. Karena itu, gambaran di bawah ini kami susun dari sumber yang ada, beserta batas masing-masing sumber:
+
+- **Antibiotik yang dibeli tanpa resep.** Antibiotik di Indonesia berstatus obat keras, tetapi dalam praktiknya dapat dibeli tanpa resep. Survei populasi di Kota Yogyakarta pada 2010 (559 responden yang dianalisis) mencatat 7,3% responden memakai antibiotik tanpa resep dalam sebulan terakhir, dan 64% pembelian dilakukan di apotek tanpa resep (Widayati dkk., 2011). Angka itu berasal dari satu kota dan sudah lebih dari satu dekade, jadi tidak dapat dibaca sebagai angka Indonesia hari ini.
+- **Kapasitas sekuensing di laboratorium klinis.** Sekuensing genom belum menjadi bagian rutin alur diagnostik maupun surveilans di sebagian besar laboratorium di Indonesia; uji kepekaan fenotipik masih menjadi tumpuan. Kami belum menemukan survei mutakhir yang dapat dikutip untuk angka cakupannya, jadi pernyataan ini kami sampaikan sebagai pengamatan, bukan sebagai data.
+- **Pembanding lokal yang masih tipis.** Karena sekuensing belum rutin, jumlah genom isolat klinis asal Indonesia yang tersedia terbuka juga terbatas. Akibatnya, analisis filogenetik dan pelacakan transmisi sering kali tidak punya pembanding lokal yang memadai.
+- **Kebutuhan yang mengikuti.** Ketiga hal di atas bermuara pada satu kebutuhan praktis: orang yang bisa menjalankan dan membaca analisis genom AMR sendiri. Panduan ini ditulis untuk itu.
 
 Melalui pemahaman dan identifikasi gen resistensi dari data sekuensing, kita dapat:
 - Memonitor penyebaran patogen resisten secara real-time
@@ -98,14 +105,14 @@ Panduan ini dirancang dengan pendekatan learning pathway yang sistematis:
 
 **Level Practical: Hands-on Analysis**
 - **Pre-analysis**: Memahami struktur data FASTQ
-- **Illumina Workflow**: Fastp → Spades/Shovill
+- **Illumina Workflow**: fastp → SPAdes/Shovill
 - **ONT Workflow**: NanoPlot → Flye
-- **Assembly Evaluation**: QUAST, BUSCO, CheckM
-- **Functional Analysis**: Prokka untuk anotasi gen
-- **AMR Detection**: Abricate untuk identifikasi gen resistensi
+- **Assembly Evaluation**: QUAST, CheckM2
+- **Functional Analysis**: Bakta untuk anotasi gen
+- **AMR Detection**: ABRicate dan AMRFinderPlus untuk identifikasi gen resistensi
 
 
-## Memulai analisis AMR pada komputer anda!
+## Memulai analisis AMR pada komputer Anda!
 
 Mempelajari analisis genom untuk deteksi AMR dimulai dengan pemahaman teknologi sekuensing, kemudian berlanjut ke _setup environment_ analisis, dan akhirnya _hands-on_ analisis dengan perangkat lunak profesional.
 
@@ -114,17 +121,17 @@ Mempelajari analisis genom untuk deteksi AMR dimulai dengan pemahaman teknologi 
 
 ### Yang perlu dipersiapkan:
 - Komputer dengan akses internet (Windows/Mac/Linux)
-- Minimal 16Gb RAM (64GB recommended untuk dataset besar)  
+- RAM minimal 16 GB (64 GB untuk dataset besar)  
 - Ruang storage (SSD) 100GB+ untuk software dan sample data
 - Koneksi internet stabil untuk download _tools_ dan _databases_
 
 ### Software ecosystem yang akan dikuasai:
-**Quality Control & Preprocessing:** Fastp, NanoPlot  
-**Genome Assembly:** Spades, Shovill, Flye  
-**Assembly Evaluation:** QUAST, BUSCO, CheckM  
+**Quality Control & Preprocessing:** fastp, NanoPlot  
+**Genome Assembly:** SPAdes, Shovill, Flye  
+**Assembly Evaluation:** QUAST, CheckM2  
 **Visualization:** Bandage untuk assembly graphs  
-**Annotation:** Prokka untuk functional genes  
-**AMR Detection:** Abricate dengan multiple databases  
+**Annotation:** Bakta untuk functional genes  
+**AMR Detection:** ABRicate dan AMRFinderPlus dengan beberapa database  
 **Environment:** Conda untuk package management
 
 Bila sudah siap, klik tautan berikut untuk memulai:
@@ -150,11 +157,13 @@ Bila sudah siap, klik tautan berikut untuk memulai:
 
 ## Referensi Ilmiah
 
-Panduan ini dikembangkan berdasarkan literatur ilmiah terkini dari jurnal-jurnal bereputasi internasional sebagai berikut:
+Panduan ini dikembangkan berdasarkan literatur berikut. Sumber yang angkanya dikutip langsung di atas ditandai dengan nama penulis dan tahun di tempat angkanya muncul.
 
 - Bird, M. T., Greig, D. R., Nair, S., Jenkins, C., Godbole, G., & Gharbia, S. E. (2022). Use of Nanopore Sequencing to Characterise the Genomic Architecture of Mobile Genetic Elements Encoding blaCTX-M-15 in Escherichia coli Causing Travellers’ Diarrhoea. Frontiers in Microbiology, 13. https://doi.org/10.3389/fmicb.2022.862234
 
 - Feldgarden, M., Brover, V., Gonzalez-Escalona, N., Frye, J. G., Haendiges, J., Haft, D. H., Hoffmann, M., Pettengill, J. B., Prasad, A. B., Tillman, G. E., Tyson, G. H., & Klimke, W. (2021). AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. Scientific Reports, 11(1). https://doi.org/10.1038/s41598-021-91456-0
+
+- GBD 2021 Antimicrobial Resistance Collaborators. (2024). Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050. The Lancet, 404(10459), 1199–1226. https://doi.org/10.1016/S0140-6736(24)01867-1
 
 - Gurevich, A., Saveliev, V., Vyahhi, N., & Tesler, G. (2013). QUAST: Quality assessment tool for genome assemblies. Bioinformatics, 29(8), 1072–1075. https://doi.org/10.1093/bioinformatics/btt086
 
@@ -178,6 +187,8 @@ Panduan ini dikembangkan berdasarkan literatur ilmiah terkini dari jurnal-jurnal
 
 - Wang, Y., Zhao, Y., Bollas, A., Wang, Y., & Au, K. F. (2021). Nanopore sequencing technology, bioinformatics and applications. Nature Biotechnology, 39(11), 1348–1365. https://doi.org/10.1038/s41587-021-01108-x
 
+- Widayati, A., Suryawati, S., de Crespigny, C., & Hiller, J. E. (2011). Self medication with antibiotics in Yogyakarta City Indonesia: a cross sectional population-based survey. BMC Research Notes, 4, 491. https://doi.org/10.1186/1756-0500-4-491
+
 ---
 
 **Didukung oleh:**
@@ -185,7 +196,7 @@ Panduan ini dikembangkan berdasarkan literatur ilmiah terkini dari jurnal-jurnal
 *This work is enabled by the support from [The UK Aid Fleming Fund Country Grant to Indonesia Phase II][Fleming Fund].*
 
 [AMR_Analysis_Pipeline]: https://github.com/rpratam/amr/blob/main/AMR_Analysis_Pipeline.md
-[Fleming Fund]: https://www.flemingfund.org/publications/phase-ii-of-fleming-fund-launches-in-indonesia/
+[Fleming Fund]: https://flemingfundknowledgehub.tghn.org/about/
 
 ---
 
